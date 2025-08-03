@@ -197,7 +197,7 @@ typedef struct as5600_handle
  * @param data buffer where raw angle is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_raw_angle(as5600_handle_t *handle, uint16_t *data);
+void as5600_get_raw_angle(as5600_handle_t *handle, uint16_t *data);
 
 /*
  * Reads calibrated angel from sensor.
@@ -205,7 +205,7 @@ esp_err_t as5600_get_raw_angle(as5600_handle_t *handle, uint16_t *data);
  * @param data buffer where calibrated angle is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_angle(as5600_handle_t *handle, uint16_t *data);
+void as5600_get_angle(as5600_handle_t *handle, uint16_t *data);
 
 /*
  * Reads from sensor if magnet is too strong.
@@ -213,7 +213,7 @@ esp_err_t as5600_get_angle(as5600_handle_t *handle, uint16_t *data);
  * @param data buffer where True is written if magnet is too strong otherwise False
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_magnet_high(as5600_handle_t *handle, bool *data);
+void as5600_get_magnet_high(as5600_handle_t *handle, bool *data);
 
 /*
  * Reads from sensor if magnet is too weak.
@@ -221,7 +221,7 @@ esp_err_t as5600_get_magnet_high(as5600_handle_t *handle, bool *data);
  * @param data buffer where True is written if magnet is too weak otherwise False
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_magnet_low(as5600_handle_t *handle, bool *data);
+void as5600_get_magnet_low(as5600_handle_t *handle, bool *data);
 
 /*
  * Reads from sensor if magnet is detected.
@@ -229,7 +229,7 @@ esp_err_t as5600_get_magnet_low(as5600_handle_t *handle, bool *data);
  * @param data buffer where True is written if magnet is detected otherwise False
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_magnet_detect(as5600_handle_t *handle, bool *data);
+void as5600_get_magnet_detect(as5600_handle_t *handle, bool *data);
 
 /*
  * Reads AGC register data from sensor.
@@ -237,7 +237,7 @@ esp_err_t as5600_get_magnet_detect(as5600_handle_t *handle, bool *data);
  * @param data buffer where AGC register data is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_agc(as5600_handle_t *handle, uint8_t *data);
+void as5600_get_agc(as5600_handle_t *handle, uint8_t *data);
 
 /*
  * Reads Magnitude register data from sensor.
@@ -245,7 +245,7 @@ esp_err_t as5600_get_agc(as5600_handle_t *handle, uint8_t *data);
  * @param data buffer where Magnitude register data is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_magnitude(as5600_handle_t *handle, uint16_t *data);
+void as5600_get_magnitude(as5600_handle_t *handle, uint16_t *data);
 
 /*
  * Reads power mode configuration from sensor.
@@ -253,7 +253,7 @@ esp_err_t as5600_get_magnitude(as5600_handle_t *handle, uint16_t *data);
  * @param power_mode buffer where corresponding power mode is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_power_mode(as5600_handle_t *handle, as5600_power_mode_type_e *power_mode);
+void as5600_get_power_mode(as5600_handle_t *handle, as5600_power_mode_type_e *power_mode);
 
 /*
  * Reads hysteresis configuration from sensor.
@@ -261,7 +261,7 @@ esp_err_t as5600_get_power_mode(as5600_handle_t *handle, as5600_power_mode_type_
  * @param hysteresis buffer where corresponding hysteresis is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_hysteresis(as5600_handle_t *handle, as5600_hysteresis_type_e *hysteresis);
+void as5600_get_hysteresis(as5600_handle_t *handle, as5600_hysteresis_type_e *hysteresis);
 
 /*
  * Reads output stage configuration from sensor.
@@ -269,7 +269,7 @@ esp_err_t as5600_get_hysteresis(as5600_handle_t *handle, as5600_hysteresis_type_
  * @param output_stage buffer where corresponding output stage is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_output_stage(as5600_handle_t *handle, as5600_output_stage_type_e *output_stage);
+void as5600_get_output_stage(as5600_handle_t *handle, as5600_output_stage_type_e *output_stage);
 
 /*
  * Reads PWM frequency configuration from sensor.
@@ -277,7 +277,7 @@ esp_err_t as5600_get_output_stage(as5600_handle_t *handle, as5600_output_stage_t
  * @param pwm_freq buffer where corresponding PWM frequency stage is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_pwm_freq(as5600_handle_t *handle, as5600_pwm_freq_type_e *pwm_freq);
+void as5600_get_pwm_freq(as5600_handle_t *handle, as5600_pwm_freq_type_e *pwm_freq);
 
 /*
  * Reads slow filter configuration from sensor.
@@ -285,7 +285,7 @@ esp_err_t as5600_get_pwm_freq(as5600_handle_t *handle, as5600_pwm_freq_type_e *p
  * @param slow_filter buffer where corresponding slow filter stage is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_slow_filter(as5600_handle_t *handle, as5600_slow_filter_type_e *slow_filter);
+void as5600_get_slow_filter(as5600_handle_t *handle, as5600_slow_filter_type_e *slow_filter);
 
 /*
  * Reads fast filter threshold configuration from sensor.
@@ -293,7 +293,7 @@ esp_err_t as5600_get_slow_filter(as5600_handle_t *handle, as5600_slow_filter_typ
  * @param fast_filter buffer where corresponding fast filter threshold is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_fast_filter(as5600_handle_t *handle, as5600_fast_filter_type_e *fast_filter);
+void as5600_get_fast_filter(as5600_handle_t *handle, as5600_fast_filter_type_e *fast_filter);
 
 /*
  * Reads watchdog configuration from sensor.
@@ -301,7 +301,7 @@ esp_err_t as5600_get_fast_filter(as5600_handle_t *handle, as5600_fast_filter_typ
  * @param watchdog buffer where corresponding watchdog is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_watchdog(as5600_handle_t *handle, as5600_watchdog_type_e *watchdog);
+void as5600_get_watchdog(as5600_handle_t *handle, as5600_watchdog_type_e *watchdog);
 
 /*
  * Reads maximum angle register from sensor.
@@ -309,7 +309,7 @@ esp_err_t as5600_get_watchdog(as5600_handle_t *handle, as5600_watchdog_type_e *w
  * @param max_angle buffer where maximum angle is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_mang(as5600_handle_t *handle, uint16_t *max_angle);
+void as5600_get_mang(as5600_handle_t *handle, uint16_t *max_angle);
 
 /*
  * Reads stop position register from sensor.
@@ -317,7 +317,7 @@ esp_err_t as5600_get_mang(as5600_handle_t *handle, uint16_t *max_angle);
  * @param stop_position buffer where stop position is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_mpos(as5600_handle_t *handle, uint16_t *stop_position);
+void as5600_get_mpos(as5600_handle_t *handle, uint16_t *stop_position);
 
 /*
  * Reads start position register from sensor.
@@ -325,7 +325,7 @@ esp_err_t as5600_get_mpos(as5600_handle_t *handle, uint16_t *stop_position);
  * @param start_position buffer where start position is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_zpos(as5600_handle_t *handle, uint16_t *start_position);
+void as5600_get_zpos(as5600_handle_t *handle, uint16_t *start_position);
 
 /*
  * Reads burn count from sensor.
@@ -333,7 +333,7 @@ esp_err_t as5600_get_zpos(as5600_handle_t *handle, uint16_t *start_position);
  * @param zmco buffer where burn count is written
  * @return ESP_OK on success otherwise corresponding i2c_master_write_read_device error code
  */
-esp_err_t as5600_get_zmco(as5600_handle_t *handle, uint8_t *zmco);
+void as5600_get_zmco(as5600_handle_t *handle, uint8_t *zmco);
 
 /*
  * Writes power mode configuration to sensor.

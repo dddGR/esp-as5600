@@ -4,9 +4,10 @@
 
 #include "esp_log.h"
 #include "esp_err.h"
+#include "esp_check.h"
 #include "driver/i2c.h"
 
-#include "as5600.h"
+#include "esp_AS5600.h"
 
 static const char *TAG = "AS5600";
 
@@ -175,7 +176,7 @@ void as5600_get_zmco(as5600_handle_t *handle, uint8_t *zmco)
     as5600_read_byte(handle, AS5600_ZMCO, zmco);
 }
 
-bool as5600_set_power_mode(as5600_handle_t *handle, as5600_power_mode_type_e power_mode)
+esp_err_t as5600_set_power_mode(as5600_handle_t *handle, as5600_power_mode_type_e power_mode)
 {
     if (power_mode >= POWER_MODE_MAX_NUM)
         return false;
@@ -190,7 +191,7 @@ bool as5600_set_power_mode(as5600_handle_t *handle, as5600_power_mode_type_e pow
     return as5600_write_byte(handle, AS5600_CONF_L, buf) == ESP_OK;
 }
 
-bool as5600_set_hysteresis(as5600_handle_t *handle, as5600_hysteresis_type_e hysteresis)
+esp_err_t as5600_set_hysteresis(as5600_handle_t *handle, as5600_hysteresis_type_e hysteresis)
 {
     if (hysteresis >= HYSTERESIS_MAX_NUM)
         return false;
@@ -205,7 +206,7 @@ bool as5600_set_hysteresis(as5600_handle_t *handle, as5600_hysteresis_type_e hys
     return as5600_write_byte(handle, AS5600_CONF_L, buf) == ESP_OK;
 }
 
-bool as5600_set_output_stage(as5600_handle_t *handle, as5600_output_stage_type_e output_stage)
+esp_err_t as5600_set_output_stage(as5600_handle_t *handle, as5600_output_stage_type_e output_stage)
 {
     if (output_stage >= OUTPUT_STAGE_MAX_NUM)
         return false;
@@ -220,7 +221,7 @@ bool as5600_set_output_stage(as5600_handle_t *handle, as5600_output_stage_type_e
     return as5600_write_byte(handle, AS5600_CONF_L, buf) == ESP_OK;
 }
 
-bool as5600_set_pwm_freq(as5600_handle_t *handle, as5600_pwm_freq_type_e pwm_freq)
+esp_err_t as5600_set_pwm_freq(as5600_handle_t *handle, as5600_pwm_freq_type_e pwm_freq)
 {
     if (pwm_freq >= PWM_FREQ_MAX_NUM)
         return false;
@@ -235,7 +236,7 @@ bool as5600_set_pwm_freq(as5600_handle_t *handle, as5600_pwm_freq_type_e pwm_fre
     return as5600_write_byte(handle, AS5600_CONF_L, buf) == ESP_OK;
 }
 
-bool as5600_set_slow_filter(as5600_handle_t *handle, as5600_slow_filter_type_e slow_filter)
+esp_err_t as5600_set_slow_filter(as5600_handle_t *handle, as5600_slow_filter_type_e slow_filter)
 {
     if (slow_filter >= SLOW_FILTER_MAX_NUM)
         return false;
@@ -250,7 +251,7 @@ bool as5600_set_slow_filter(as5600_handle_t *handle, as5600_slow_filter_type_e s
     return as5600_write_byte(handle, AS5600_CONF_H, buf) == ESP_OK;
 }
 
-bool as5600_set_fast_filter(as5600_handle_t *handle, as5600_fast_filter_type_e fast_filter)
+esp_err_t as5600_set_fast_filter(as5600_handle_t *handle, as5600_fast_filter_type_e fast_filter)
 {
     if (fast_filter >= FAST_FILTER_MAX_NUM)
         return false;
@@ -266,7 +267,7 @@ bool as5600_set_fast_filter(as5600_handle_t *handle, as5600_fast_filter_type_e f
     return as5600_write_byte(handle, AS5600_CONF_H, buf) == ESP_OK;
 }
 
-bool as5600_set_watchdog(as5600_handle_t *handle, as5600_watchdog_type_e watchdog)
+esp_err_t as5600_set_watchdog(as5600_handle_t *handle, as5600_watchdog_type_e watchdog)
 {
     if (watchdog >= WATCHDOG_MAX_NUM)
         return false;
@@ -282,7 +283,7 @@ bool as5600_set_watchdog(as5600_handle_t *handle, as5600_watchdog_type_e watchdo
     return as5600_write_byte(handle, AS5600_CONF_H, buf) == ESP_OK;
 }
 
-bool as5600_set_mang(as5600_handle_t *handle, uint16_t max_angle, as5600_burn_settings_context_t *context)
+esp_err_t as5600_set_mang(as5600_handle_t *handle, uint16_t max_angle, as5600_burn_settings_context_t *context)
 {
     esp_err_t err;
     err = as5600_write_byte(handle, AS5600_MANG_L, max_angle & 0xFF);
@@ -306,7 +307,7 @@ bool as5600_set_mang(as5600_handle_t *handle, uint16_t max_angle, as5600_burn_se
     return true;
 }
 
-bool as5600_set_mpos(as5600_handle_t *handle, uint16_t stop_position, as5600_burn_angle_context_t *context)
+esp_err_t as5600_set_mpos(as5600_handle_t *handle, uint16_t stop_position, as5600_burn_angle_context_t *context)
 {
     esp_err_t err;
     err = as5600_write_byte(handle, AS5600_MPOS_L, stop_position & 0xFF);
@@ -331,7 +332,7 @@ bool as5600_set_mpos(as5600_handle_t *handle, uint16_t stop_position, as5600_bur
     return true;
 }
 
-bool as5600_set_zpos(as5600_handle_t *handle, uint16_t start_position, as5600_burn_angle_context_t *context)
+esp_err_t as5600_set_zpos(as5600_handle_t *handle, uint16_t start_position, as5600_burn_angle_context_t *context)
 {
     esp_err_t err;
     err = as5600_write_byte(handle, AS5600_ZPOS_L, start_position & 0xFF);
@@ -353,10 +354,10 @@ bool as5600_set_zpos(as5600_handle_t *handle, uint16_t start_position, as5600_bu
     if (context)
         context->start_position = start_position;
 
-    return true;
+    return ESP_OK;
 }
 
-bool as5600_burn_angle(as5600_handle_t *handle, as5600_burn_angle_context_t *context)
+esp_err_t as5600_burn_angle(as5600_handle_t *handle, as5600_burn_angle_context_t *context)
 {
 #ifndef CONFIG_AS5600_ENABLE_BURN_ANGLE
     ESP_LOGE(TAG, "as5600_burn_angle: function is disabled. Please configure AS5600_ENABLE_BURN_ANGLE to enable it. Use at your own risk!");
@@ -385,7 +386,7 @@ bool as5600_burn_angle(as5600_handle_t *handle, as5600_burn_angle_context_t *con
     return as5600_write_byte(handle, AS5600_BURN, AS5600_BURN_ANGLE);
 }
 
-bool as5600_burn_settings(as5600_handle_t *handle, as5600_burn_settings_context_t *context)
+esp_err_t as5600_burn_settings(as5600_handle_t *handle, as5600_burn_settings_context_t *context)
 {
 #ifndef CONFIG_AS5600_ENABLE_BURN_SETTINGS
     ESP_LOGE(TAG, "as5600_burn_settings: function is disabled. Please configure AS5600_ENABLE_BURN_SETTINGS to enable it. Use at your own risk!");
@@ -415,8 +416,7 @@ bool as5600_burn_settings(as5600_handle_t *handle, as5600_burn_settings_context_
 
 bool as5600_burn_verify(as5600_handle_t *handle, uint8_t command, void *context)
 {
-    if (
-        as5600_write_byte(handle, AS5600_BURN, AS5600_OTP_01) != ESP_OK || as5600_write_byte(handle, AS5600_BURN, AS5600_OTP_02) != ESP_OK || as5600_write_byte(handle, AS5600_BURN, AS5600_OTP_03) != ESP_OK)
+    if (as5600_write_byte(handle, AS5600_BURN, AS5600_OTP_01) != ESP_OK || as5600_write_byte(handle, AS5600_BURN, AS5600_OTP_02) != ESP_OK || as5600_write_byte(handle, AS5600_BURN, AS5600_OTP_03) != ESP_OK)
     {
         ESP_LOGE(TAG, "as5600_burn_verify: failed to load OTP content");
         return false;
@@ -461,25 +461,10 @@ bool as5600_burn_verify(as5600_handle_t *handle, uint8_t command, void *context)
 
 esp_err_t as5600_init(as5600_handle_t *handle)
 {
-    esp_err_t err;
-    err = i2c_param_config(handle->i2c_num, &handle->i2c_config);
+    const char *_TAG = "as5600_init";
 
-    if (err != ESP_OK)
-    {
-        ESP_LOGE(TAG, "as5600_init: failed to configure I2C bus");
-        return err;
-    }
-
-    err = i2c_driver_install(
-        handle->i2c_num,
-        handle->i2c_config.mode,
-        0, 0, 0);
-
-    if (err == ESP_OK)
-    {
-        ESP_LOGI(TAG, "as5600_init: sucessfully created I2C master");
-        return err;
-    }
+    ESP_RETURN_ON_ERROR(i2c_param_config(handle->i2c_num, &handle->i2c_config), _TAG, "failed to configure I2C bus");
+    ESP_RETURN_ON_ERROR(i2c_driver_install(handle->i2c_num, handle->i2c_config.mode, 0, 0, 0), _TAG, "failed to install I2C driver");
 
     return ESP_OK;
 }
